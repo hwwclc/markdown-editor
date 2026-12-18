@@ -22,8 +22,12 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
-/** 初始注册口令：仅在本地未设置口令时作为回退，管理员可在后台修改；另有一次性邀请码 */
-export const DEFAULT_REGISTER_PASSCODE = process.env.MOJIAN_REGISTER_PASSCODE || 'mojian';
+/**
+ * 初始注册口令：优先取环境变量 MOJIAN_REGISTER_PASSCODE；
+ * 未设置时首次启动随机生成，落盘到 data/settings.json 并写一份 data/注册口令.txt 供查看。
+ * 代码里不留公开默认值，避免照 README 部署的人用同一个口令对外开放注册。
+ */
+const ENV_PASSCODE = (process.env.MOJIAN_REGISTER_PASSCODE || '').trim();
 
 const SESSION_TTL = 30 * 24 * 60 * 60 * 1000;
 const TOMBSTONE_TTL = 30 * 24 * 60 * 60 * 1000;
@@ -189,6 +193,7 @@ export function createApiMiddleware(rootDir: string) {
   const sessionsFile = path.join(dataDir, 'sessions.json');
   const legacyFile = path.join(dataDir, 'docs.json');
   const adminCredFile = path.join(dataDir, '管理员初始密码.txt');
+  const passcodeFile = path.join(dataDir, '注册口令.txt');
 
   const loadUsers = (): IUserRecord[] => {
     const parsed = readJson<{ users?: IUserRecord[] }>(usersFile, {});
@@ -219,14 +224,28 @@ export function createApiMiddleware(rootDir: string) {
   const loadSettings = (): ISettings => {
     const parsed = readJson<Partial<ISettings>>(settingsFile, {});
     return {
-      passcode:
-        typeof parsed.passcode === 'string' && parsed.passcode.trim()
-          ? parsed.passcode
-          : DEFAULT_REGISTER_PASSCODE,
+      passcode: typeof parsed.passcode === 'string' ? parsed.passcode.trim() : '',
       invites: Array.isArray(parsed.invites) ? parsed.invites : [],
     };
   };
   const saveSettings = (settings: ISettings) => writeJson(settingsFile, settings);
+
+  /** 保证注册口令已落盘：settings.json 里没有就生成一个（环境变量优先），并写提示文件 */
+  const ensurePasscode = (): ISettings => {
+    const settings = loadSettings();
+    if (settings.passcode) return settings;
+    const passcode = ENV_PASSCODE || crypto.randomBytes(9).toString('base64url');
+    const next: ISettings = { ...settings, passcode };
+    saveSettings(next);
+    if (!ENV_PASSCODE) {
+      fs.writeFileSync(
+        passcodeFile,
+        `墨笺注册口令\n\n口令：${passcode}\n\n新账户注册时填入此口令，管理员可在后台随时修改。\n本文件可删除，口令同时存在 data/settings.json。\n`,
+        'utf-8',
+      );
+    }
+    return next;
+  };
 
   const sharesFile = path.join(dataDir, 'shares.json');
   const loadShares = (): IShareRecord[] => {
@@ -247,6 +266,7 @@ export function createApiMiddleware(rootDir: string) {
   const ensureBootstrap = () => {
     if (bootstrapped) return;
     bootstrapped = true;
+    ensurePasscode();
     const users = loadUsers();
     if (users.some((user) => user.role === 'admin')) return;
 
@@ -374,7 +394,7 @@ export function createApiMiddleware(rootDir: string) {
           return;
         }
         const codeInput = typeof body.passcode === 'string' ? body.passcode : '';
-        const settings = loadSettings();
+        const settings = ensurePasscode();
         let invite: IInviteCode | null = null;
         if (codeInput !== settings.passcode) {
           invite = settings.invites.find((item) => item.code === codeInput && !item.usedBy) ?? null;

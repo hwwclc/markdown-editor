@@ -9,8 +9,8 @@ const { spawn } = require('node:child_process');
 const PORT_UPSTREAM = 27840;
 const PORT_GATEWAY = 27841;
 
-// 工程根目录：可用环境变量 MOJIAN_DIR 覆盖；默认与本机安装位置一致
-const PROJECT_DIR = process.env.MOJIAN_DIR || 'D:\\AI\\markdown-editor';
+// 工程根目录：可用环境变量 MOJIAN_DIR 覆盖；默认由启动器自身位置推导（<工程根>/launcher/main.cjs）
+const PROJECT_DIR = process.env.MOJIAN_DIR || path.resolve(__dirname, '..');
 
 // 优先使用工程自带的便携 Node（避免系统 PATH 缺失 node/npm）；找不到再回退 PATH
 const BUNDLED_NODE = path.join(PROJECT_DIR, 'runtime', 'node', 'node.exe');

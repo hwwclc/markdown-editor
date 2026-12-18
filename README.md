@@ -54,7 +54,7 @@ Windows 上更省事的方式是双击 `启动墨笺.ps1`（或加 `-Silent` 不
 
 首次访问浏览器会提示证书不受信任，继续访问即可；如需系统级信任，运行 `scripts/install-cert.ps1`（会请求管理员权限，且 Windows 可能弹出确认框）。
 
-首次启动会自动创建管理员账户，初始密码写在 `data/管理员初始密码.txt`，登录后请立刻在菜单里修改，并建议同时改掉默认注册口令。
+首次启动会自动创建管理员账户，初始密码写在 `data/管理员初始密码.txt`；注册口令在首次启动时随机生成，写在 `data/注册口令.txt`（也可在启动前用环境变量 `MOJIAN_REGISTER_PASSCODE` 指定）。两者都请在登录后尽快在菜单里改掉，改完这两个 txt 就可以删掉。
 
 ## 常用脚本
 
@@ -112,6 +112,8 @@ launcher/main.cjs          # 服务启动器（探测端口、启停服务、打
 | `data/docs/<userId>.json` | 各账户文档快照与删除墓碑 |
 | `data/settings.json` | 注册口令、一次性邀请码 |
 | `data/shares.json` | 分享记录（token → 账户 / 文档） |
+| `data/注册口令.txt` | 首次随机生成的注册口令提示（改完口令可删） |
+| `data/管理员初始密码.txt` | 首次随机生成的管理员初始密码（改完密码可删） |
 
 `certs/`（自签证书与私钥）、`runtime/`、`release/`、`dist/`、`node_modules/` 同样不入库，详见 `.gitignore`。
 
