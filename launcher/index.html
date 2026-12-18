@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>墨笺服务启动器</title>
+    <style>
+      :root {
+        --bg: #faf8f4;
+        --card: #ffffff;
+        --border: #e7e0d6;
+        --text: #1f1d1a;
+        --muted: #8a8177;
+        --primary: #2f7d5f;
+        --primary-soft: #e8f3ee;
+        --danger: #b3402e;
+        --danger-soft: #fbeae7;
+        --ok: #2f9e6b;
+        --off: #b8b0a4;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        padding: 22px 20px;
+      }
+      .header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+      .logo {
+        width: 42px; height: 42px; border-radius: 10px;
+        background: var(--primary); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 20px; font-family: serif;
+      }
+      .header h1 { font-size: 17px; font-weight: 600; }
+      .header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+      .card {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 14px; padding: 16px; margin-bottom: 14px;
+      }
+      .status-row { display: flex; align-items: center; gap: 10px; }
+      .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--off); }
+      .dot.on { background: var(--ok); box-shadow: 0 0 0 4px rgba(47, 158, 107, 0.15); }
+      .status-text { font-size: 16px; font-weight: 600; }
+      .status-hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+      .ports { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .port {
+        border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      }
+      .port .name { font-size: 12px; color: var(--muted); }
+      .port .value { font-size: 13px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+      .port .state { font-size: 11px; margin-top: 2px; }
+      .state.up { color: var(--ok); }
+      .state.down { color: var(--off); }
+
+      .addr { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; }
+      .addr + .addr { border-top: 1px dashed var(--border); }
+      .addr .meta { min-width: 0; }
+      .addr .label { font-size: 11px; color: var(--muted); }
+      .addr .url { font-size: 13px; margin-top: 2px; word-break: break-all; }
+      .addr .url.empty { color: var(--off); }
+
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+      button {
+        font: inherit; cursor: pointer; border-radius: 10px; padding: 11px 14px;
+        border: 1px solid transparent; font-size: 14px; font-weight: 500;
+        transition: opacity 0.15s, background 0.15s;
+      }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      .btn-primary { background: var(--primary); color: #fff; }
+      .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #f2cfc9; }
+      .btn-ghost { background: var(--primary-soft); color: var(--primary); }
+      .open-btn { padding: 6px 12px; font-size: 12px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
+
+      .footer { font-size: 11px; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.6; }
+      .message { font-size: 12px; margin-top: 10px; min-height: 16px; }
+      .message.err { color: var(--danger); }
+      .message.ok { color: var(--ok); }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="logo">墨</div>
+      <div>
+        <h1>墨笺服务启动器</h1>
+        <p>Markdown 编辑器后台服务</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="status-row">
+        <span id="dot" class="dot"></span>
+        <span id="statusText" class="status-text">检测中…</span>
+      </div>
+      <p id="statusHint" class="status-hint">正在检查服务端口</p>
+      <div class="ports">
+        <div class="port">
+          <div class="name">内部服务</div>
+          <div class="value">127.0.0.1:27840</div>
+          <div id="upState" class="state down">未运行</div>
+        </div>
+        <div class="port">
+          <div class="name">入口网关</div>
+          <div class="value">:27841</div>
+          <div id="gwState" class="state down">未运行</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="addr">
+        <div class="meta">
+          <div class="label">本机访问</div>
+          <div id="localUrl" class="url">—</div>
+        </div>
+        <button id="openLocal" class="open-btn">打开</button>
+      </div>
+      <div class="addr">
+        <div class="meta">
+          <div class="label">局域网（手机 / 平板）</div>
+          <div id="lanUrl" class="url empty">未检测到局域网地址</div>
+        </div>
+        <button id="openLan" class="open-btn" disabled>打开</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnStart" class="btn-primary">启动服务</button>
+      <button id="btnStop" class="btn-danger">停止服务</button>
+    </div>
+    <p id="message" class="message"></p>
+
+    <p class="footer">服务数据保存在本机工程目录；停止后其他设备将无法连接。</p>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

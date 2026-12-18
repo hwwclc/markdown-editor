@@ -1,0 +1,36 @@
+appId: com.mojian.markdown
+productName: 墨笺
+copyright: 墨笺 Markdown 编辑器
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/desktop-app/**
+  - electron/**
+  - 墨笺.ico
+  - package.json
+  - "!node_modules/**"
+asar: true
+compression: normal
+win:
+  icon: 墨笺.ico
+  # 跳过签名与 rcedit 改写（本机账户权限不足以解压 winCodeSign 工具链）
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 墨笺 Markdown 编辑器
+  artifactName: 墨笺-安装版-${version}.${ext}
+portable:
+  artifactName: 墨笺-便携版-${version}.${ext}
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
