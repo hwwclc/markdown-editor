@@ -146,3 +146,7 @@ npx electron-builder --win --config electron-builder.yml
 - 自签证书在手机 / 平板的内置浏览器里通常不被信任，证书警告无法靠装证书消除
 - 开发环境下后端是 Vite 中间件，改了 `server/api.ts` 需要重启 dev 服务才生效
 - 数据层是 JSON 文件，适合个人或小范围使用，不适合高并发
+
+## 许可证
+
+[MIT](LICENSE) © 2026 hwwclc。可以自由使用、修改、分发，保留版权与许可声明即可。
