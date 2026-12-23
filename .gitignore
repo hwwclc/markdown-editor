@@ -71,6 +71,8 @@ data/
 certs/
 # 打包产物（安装版/便携版/免安装目录）
 release/
+# 卸载器的编译产物（源码在 uninstall/，exe 由 makensis 生成）
+uninstall/*.exe
 # 工程自带的便携 Node 运行时
 runtime/
 # 任意日志（含 dev-server / gateway / electron-smoke）

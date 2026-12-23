@@ -15,6 +15,8 @@ Windows x64 安装包在 [Releases](https://github.com/hwwclc/markdown-editor/re
 
 安装包未做代码签名，Windows 可能提示「未知发布者」，选「更多信息 → 仍要运行」。首次启动会生成 `data/管理员初始密码.txt` 与 `data/注册口令.txt`，登录后请改掉并删除。
 
+卸载：安装版可直接用安装目录里的 `Uninstall 墨笺.exe`，也可以用仓库里的独立卸载工具〔`uninstall/`〕——单文件 exe，能处理便携版、注册表残留和快捷方式残留，卸载前会先把 `data/` 备份到桌面。
+
 ## 功能
 
 **写作与预览**
