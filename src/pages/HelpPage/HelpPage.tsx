@@ -24,7 +24,7 @@ const ISSUES_URL = `${REPO_URL}/issues`;
 const NEW_ISSUE_URL = `${REPO_URL}/issues/new`;
 const WIKI_URL = `${REPO_URL}/wiki`;
 const RELEASES_URL = `${REPO_URL}/releases/latest`;
-const APP_VERSION = '0.1.0';
+const APP_VERSION = '0.1.1';
 
 const isDesktopShell = !/^http/i.test(window.location.protocol);
 

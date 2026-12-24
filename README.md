@@ -10,9 +10,9 @@ Windows x64 安装包在 [Releases](https://github.com/hwwclc/markdown-editor/re
 
 | 文件 | 说明 |
 |---|---|
-| `Mojian-Setup-0.1.0.exe` | 安装版，80 MB，向导安装，自带桌面与开始菜单快捷方式 |
-| `Mojian-Portable-0.1.0.exe` | 便携版，80 MB，免安装单文件，双击即用 |
-| `Mojian-Uninstaller-0.1.0.exe` | 独立卸载工具，44 KB，卸载前自动备份 `data/`，可清掉便携版与残留项（[说明](uninstall/README.md)） |
+| `Mojian-Setup-0.1.1.exe` | 安装版，80 MB，向导安装，自带桌面与开始菜单快捷方式 |
+| `Mojian-Portable-0.1.1.exe` | 便携版，80 MB，免安装单文件，双击即用 |
+| `Mojian-Uninstaller-0.1.1.exe` | 独立卸载工具，44 KB，卸载前自动备份 `data/`，可清掉便携版与残留项（[说明](uninstall/README.md)） |
 
 安装包未做代码签名，Windows 可能提示「未知发布者」，选「更多信息 → 仍要运行」。首次启动会生成 `data/管理员初始密码.txt` 与 `data/注册口令.txt`，登录后请改掉并删除。
 
