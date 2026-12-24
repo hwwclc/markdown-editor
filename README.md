@@ -153,3 +153,12 @@ npx electron-builder --win --config electron-builder.yml
 ## 许可证
 
 [MIT](LICENSE) © 2026 hwwclc。可以自由使用、修改、分发，保留版权与许可声明即可。
+
+## 作者与反馈
+
+- 作者 GitHub 主页：<https://github.com/hwwclc>
+- 项目仓库：<https://github.com/hwwclc/markdown-editor>
+- 问题反馈：<https://github.com/hwwclc/markdown-editor/issues>
+- 使用文档（Wiki）：<https://github.com/hwwclc/markdown-editor/wiki>
+
+应用内也有一份「帮助与反馈」页面（`#/help`，桌面版入口在右上角问号按钮与用户菜单里），包含常见问题与解答，以及一个可预填环境信息、直达 GitHub Issues 的反馈表单。

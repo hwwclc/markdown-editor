@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import {
+  CircleHelp,
   Columns,
   Download,
   Eye,
@@ -509,6 +511,11 @@ function EditorWorkspace({ user }: { user: IAuthUser }) {
               <DropdownMenuItem onClick={handleExportHtml}>导出 HTML（.html）</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
+          <Button asChild size="sm" variant="ghost" className="h-8 w-8 p-0 text-muted-foreground" title="帮助与反馈">
+            <Link to="/help" aria-label="帮助与反馈">
+              <CircleHelp className="size-4" />
+            </Link>
+          </Button>
           <UserMenu user={user} onOpenAdmin={() => setAdminOpen(true)} />
         </div>
       </header>

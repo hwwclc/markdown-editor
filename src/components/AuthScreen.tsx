@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -158,6 +159,21 @@ export function AuthScreen() {
               墨笺服务没启动？先在本机使用（不登录）
             </button>
           )}
+
+          <p className="mt-4 text-center text-xs text-muted-foreground">
+            <Link to="/help" className="underline-offset-4 hover:text-foreground hover:underline">
+              帮助与反馈
+            </Link>
+            <span className="mx-1.5">·</span>
+            <a
+              href="https://github.com/hwwclc"
+              target="_blank"
+              rel="noreferrer"
+              className="underline-offset-4 hover:text-foreground hover:underline"
+            >
+              GitHub 主页
+            </a>
+          </p>
         </div>
       </div>
     </div>

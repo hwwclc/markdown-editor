@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
+import { Code2, LifeBuoy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -94,6 +96,19 @@ export function UserMenu({ user, onOpenAdmin }: { user: IAuthUser; onOpenAdmin: 
               修改密码
             </DropdownMenuItem>
           )}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem asChild>
+            <Link to="/help">
+              <LifeBuoy className="size-4" />
+              帮助与反馈
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a href="https://github.com/hwwclc" target="_blank" rel="noreferrer">
+              <Code2 className="size-4" />
+              作者 GitHub 主页
+            </a>
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => void logout()}>
             {isLocal ? '登录账户' : '退出登录'}
