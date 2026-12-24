@@ -254,7 +254,7 @@ export default function HelpPage() {
                 自动附上版本、运行方式与浏览器信息（不包含你的文档内容）
               </label>
               <div className="flex flex-wrap gap-2">
-                <Button asChild size="sm" className="gap-1.5" disabled={!canSubmit}>
+                <Button asChild size="sm" className={`gap-1.5${canSubmit ? '' : ' pointer-events-none opacity-50'}`}>
                   <a
                     href={canSubmit ? issueUrl : undefined}
                     target="_blank"

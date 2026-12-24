@@ -2,6 +2,12 @@
   "name": "miaoda-react-standard-webapp-app",
   "version": "0.1.0",
   "private": true,
+  "description": "墨笺 · 本地优先的 Markdown 写作与共享编辑器",
+  "author": {
+    "name": "hwwclc",
+    "url": "https://github.com/hwwclc"
+  },
+  "homepage": "https://github.com/hwwclc/markdown-editor",
   "license": "MIT",
   "type": "module",
   "scripts": {
